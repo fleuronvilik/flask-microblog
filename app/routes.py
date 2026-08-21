@@ -1,7 +1,8 @@
 from flask import render_template
 from app import app
+from app.forms import LoginForm
 
-@app.get("/")
+@app.route("/")
 def index():
     user_john = { "username": "John" }
     posts = [
@@ -19,6 +20,13 @@ def index():
         }
     ]
     return render_template("index.html", title="Home", posts=posts, user=user_john)
+
+
+@app.route("/login")
+def login():
+    form = LoginForm()
+    return render_template("login.html", form=form)
+
 
 @app.get("/hello")
 def hello():
