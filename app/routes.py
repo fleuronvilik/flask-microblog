@@ -1,29 +1,22 @@
-from flask import render_template, flash, redirect, url_for
-from flask_login import current_user, login_user, logout_user
+from flask import render_template, flash, redirect, url_for, request
+from flask_login import current_user, login_user, logout_user, login_required
 from app import app, db
 from app.models import User
 from app.forms import LoginForm
+from urllib.parse import urlsplit
 
 import sqlalchemy as sa
 
+
 @app.route("/")
+@login_required
 def index():
-    user_john = { "username": "John" }
     posts = [
-        {
-            "author": { "username": "Paul" },
-            "body": "Pray without ceasing"
-        },
-        {
-            "author": { "username": "Peter" },
-            "body": "Rise up and walk"
-        },
-        {
-            "author": { "username": "Mary" },
-            "body": "Be it unto me according to thy word"
-        }
+        {"author": {"username": "Paul"}, "body": "Pray without ceasing"},
+        {"author": {"username": "Peter"}, "body": "Rise up and walk"},
+        {"author": {"username": "Mary"}, "body": "Be it unto me according to thy word"},
     ]
-    return render_template("index.html", title="Home", posts=posts, user=user_john)
+    return render_template("index.html", title="Home", posts=posts)
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -32,19 +25,28 @@ def login():
         return redirect(url_for("index"))
     form = LoginForm()
     if form.validate_on_submit():
-        user = db.session.scalar(sa.select(User).where(User.username == form.username.data))
+        user = db.session.scalar(
+            sa.select(User).where(User.username == form.username.data)
+        )
         if user is None or not user.check_password(form.password.data):
             flash("Invalid username or password")
             return redirect(url_for("login"))
         login_user(user, remember=form.remember_me.data)
-        return redirect(url_for("index"))
+        next_page = request.args.get("next")
+        if next_page is None or urlsplit(next_page).netloc != "":
+            next_page = url_for("index")
+        return redirect(next_page)
     return render_template("login.html", form=form)
 
+
 @app.route("/logout")
+@login_required
 def logout():
     logout_user()
     return redirect(url_for("login"))
 
+
 @app.get("/hello")
+@login_required
 def hello():
     return "hello, flask"
