@@ -19,6 +19,17 @@ def index():
     return render_template("index.html", title="Home", posts=posts)
 
 
+@app.route("/user/<username>")
+@login_required
+def user(username):
+    user = db.first_or_404(sa.select(User).where(User.username == username))
+    posts = [
+        {"author": user, "body": "Test Post #1"},
+        {"author": user, "body": "Test Post #2"},
+    ]
+    return render_template("user.html", user=user, posts=posts)
+
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
