@@ -2,7 +2,7 @@ from flask import render_template, flash, redirect, url_for, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app import app, db
 from app.models import User
-from app.forms import LoginForm, RegistrationForm
+from app.forms import LoginForm, RegistrationForm, EditProfileForm
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
 
@@ -27,6 +27,22 @@ def index():
     return render_template("index.html", title="Home", posts=posts)
 
 
+@app.route("/edit_profile", methods=["GET", "POST"])
+@login_required
+def edit_profile():
+    form = EditProfileForm()
+    if form.validate_on_submit():
+        current_user.username = form.username.data
+        current_user.about_me = form.about_me.data
+        db.session.commit()
+        flash("Your changes have been saved.")
+        return redirect(url_for("user", username=current_user.username))
+    elif request.method == "GET":
+        form.username.data = current_user.username
+        form.about_me.data = current_user.about_me
+    return render_template("edit_profile.html", form=form)
+
+
 @app.route("/user/<username>")
 @login_required
 def user(username):
@@ -49,7 +65,7 @@ def register():
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
-        flash("Congratulations")
+        flash("Congratulations, you are now a registered user!")
         print("user created")
         return redirect(url_for("login"))
     return render_template("register.html", title="Register", form=form)
