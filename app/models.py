@@ -12,6 +12,10 @@ class User(UserMixin, db.Model):
     email: so.Mapped[str] = so.mapped_column(sa.String(120), index=True, unique=True)
     username: so.Mapped[str] = so.mapped_column(sa.String(64), index=True, unique=True)
     password_hash: so.Mapped[str] = so.mapped_column(sa.String(128))
+    last_seen: so.Mapped[datetime | None] = so.mapped_column(
+        sa.DateTime, default=datetime.now(timezone.utc)
+    )
+    about_me: so.Mapped[str | None] = so.mapped_column(sa.String(140))
     posts: so.WriteOnlyMapped["Post"] = so.relationship(back_populates="author")
 
     def __repr__(self):
