@@ -1,8 +1,8 @@
 from flask import render_template, flash, redirect, url_for, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app import app, db
-from app.models import User
-from app.forms import LoginForm, RegistrationForm, EditProfileForm, EmptyForm
+from app.models import User, Post
+from app.forms import LoginForm, RegistrationForm, EditProfileForm, EmptyForm, PostForm
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
 
@@ -16,15 +16,26 @@ def before_request():
         db.session.commit()
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 @login_required
 def index():
-    posts = [
-        {"author": {"username": "Paul"}, "body": "Pray without ceasing"},
-        {"author": {"username": "Peter"}, "body": "Rise up and walk"},
-        {"author": {"username": "Mary"}, "body": "Be it unto me according to thy word"},
-    ]
-    return render_template("index.html", title="Home", posts=posts)
+    form = PostForm()
+    if form.validate_on_submit():
+        post = Post(body=form.post.data, author=current_user)
+        db.session.add(post)
+        db.session.commit()
+        flash("Your post is now live.")
+        return redirect(url_for("index"))
+    posts = db.session.scalars(current_user.following_posts()).all()
+    return render_template("index.html", title="Home", form=form, posts=posts)
+
+
+@app.route("/explore")
+@login_required
+def explore():
+    query = sa.select(Post).order_by(Post.timestamp.desc())
+    posts = db.session.scalars(query).all()
+    return render_template("index.html", title="Explore", posts=posts)
 
 
 @app.route("/edit_profile", methods=["GET", "POST"])
