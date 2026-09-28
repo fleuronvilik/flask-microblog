@@ -1,10 +1,12 @@
+import jwt
 import sqlalchemy as sa
 import sqlalchemy.orm as so
-from app import db, login
+from app import app, db, login
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 from datetime import datetime, timezone
 from hashlib import md5
+from time import time
 
 
 followers = sa.Table(
@@ -90,6 +92,20 @@ class User(UserMixin, db.Model):
         digest = md5(self.email.lower().encode("utf-8")).hexdigest()
         return f"https://www.gravatar.com/avatar/{digest}?d=identicon&s={size}"
 
+
+    def get_reset_password_token(self, expires_in=600):
+        token = jwt.encode({"reset_password": self.id, "exp": time() + expires_in},
+            app.config["SECRET_KEY"], algorithm="HS256")
+        return token
+
+
+    @staticmethod
+    def verify_reset_password_token(token):
+        try:
+            id = jwt.decode(token, app.config["SECRET_KEY"], algorithms=["HS256"]).get("reset_password")
+        except:
+            return
+        return db.session.get(User, id)
 
 class Post(db.Model):
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
