@@ -93,10 +93,7 @@ def reset_password(token):
 def user(username):
     user = db.first_or_404(sa.select(User).where(User.username == username))
     form = EmptyForm()
-    posts = [
-        {"author": user, "body": "Test Post #1"},
-        {"author": user, "body": "Test Post #2"},
-    ]
+    posts = db.session.scalars(user.posts.select().order_by(Post.timestamp.desc()))
     return render_template("user.html", user=user, posts=posts, form=form)
 
 
