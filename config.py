@@ -11,3 +11,4 @@ class Config:
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
     ADMINS = ["fofogdk@microblog.org"]
     POST_PER_PAGE=3
+    LANGUAGES = ["en", "fr"]
