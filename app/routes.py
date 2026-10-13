@@ -106,14 +106,14 @@ def follow(username):
     if form.validate_on_submit():
         user = db.session.scalar(sa.select(User).where(User.username == username))
         if user is None:
-            flash(_("User %{username}s not found."))
+            flash(_("User %(username)s not found."))
             return redirect(url_for("index"))
         if user == current_user:
             flash(_("You cannot follow yourself."))
             return redirect(url_for("user", username=username))
         current_user.follow(user)
         db.session.commit()
-        flash(_("You are now following %{username}s."))
+        flash(_("You are now following %(username)s."))
         return redirect(url_for("user", username=username))
     return redirect(url_for("index"))
 
@@ -125,14 +125,14 @@ def unfollow(username):
     if form.validate_on_submit():
         user = db.session.scalar(sa.select(User).where(User.username == username))
         if user is None:
-            flash(_("User %{username}s not found."))
+            flash(_("User %(username)s not found."))
             return redirect(url_for("index"))
         if user == current_user:
             flash(_("You cannot unfollow yourself."))
             return redirect(url_for("user", username=username))
         current_user.unfollow(user)
         db.session.commit()
-        flash(_("You are no longer following %{username}s."))
+        flash(_("You are no longer following %(username)s."))
         return redirect(url_for("user", username=username))
     return redirect(url_for("index"))
 
