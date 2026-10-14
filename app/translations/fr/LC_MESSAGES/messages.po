@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-13 09:27+0200\n"
+"POT-Creation-Date: 2026-10-14 03:22+0200\n"
 "PO-Revision-Date: 2026-10-11 22:22+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,13 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#: app/__init__.py:53
+msgid "Please log in to access this page."
+msgstr "Veuillez vous connecter pour accéder à cette page."
+
 #: app/forms.py:12 app/forms.py:20 app/forms.py:43
-#, fuzzy, python-format
 msgid "Username"
-msgstr "Bonjour, %(username)s !"
+msgstr "Nom d'utilisateur"
 
 #: app/forms.py:13 app/forms.py:21 app/forms.py:74
-#, fuzzy
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -64,7 +66,7 @@ msgstr "Veuillez utiliser une autre adresse e-mail."
 msgid "About Me"
 msgstr "À propos de moi"
 
-#: app/forms.py:45
+#: app/forms.py:45 app/forms.py:76
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -80,10 +82,9 @@ msgstr "Dites quelque chose"
 msgid "Publish"
 msgstr "Publier"
 
-#: app/forms.py:71 app/forms.py:76
-#, fuzzy
+#: app/forms.py:71
 msgid "Request Password Reset"
-msgstr "Réinitialiser le mot de passe"
+msgstr "Demander la réinitialisation du mot de passe."
 
 #: app/routes.py:30
 msgid "Your post is now live."
@@ -112,6 +113,7 @@ msgstr ""
 "réinitialiser votre mot de passe."
 
 #: app/routes.py:74 app/routes.py:90
+#: app/templates/reset_password_request.html:5
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
 
@@ -148,7 +150,7 @@ msgstr "Félicitations, vous êtes maintenant inscrit !"
 
 #: app/routes.py:165
 msgid "Invalid username or password"
-msgstr "Nom d'utilisateur ou mot de passe invalide"
+msgstr "Nom d'utilisateur ou mot de passe incorrect"
 
 #: app/templates/404.html:4
 msgid "Not Found"
@@ -212,10 +214,6 @@ msgstr "Cliquez ici pour le réinitialiser !"
 msgid "Reset Your Password"
 msgstr "Réinitialisez votre mot de passe"
 
-#: app/templates/reset_password_request.html:5
-msgid "Reset Password"
-msgstr "Demander la réinitialisation du mot de passe"
-
 #: app/templates/user.html:8
 #, python-format
 msgid "User: %(username)s"
@@ -237,7 +235,6 @@ msgid "%(count)s following"
 msgstr "%(count)s abonnements"
 
 #: app/templates/user.html:20
-#, fuzzy
 msgid "Edit your profile"
 msgstr "Modifier le profil"
 
