@@ -113,7 +113,7 @@ def follow(username):
             return redirect(url_for("user", username=username))
         current_user.follow(user)
         db.session.commit()
-        flash(_("You are now following %(username)s."))
+        flash(_("You are now following %(username)s.", username=username))
         return redirect(url_for("user", username=username))
     return redirect(url_for("index"))
 
@@ -132,7 +132,7 @@ def unfollow(username):
             return redirect(url_for("user", username=username))
         current_user.unfollow(user)
         db.session.commit()
-        flash(_("You are no longer following %(username)s."))
+        flash(_("You are no longer following %(username)s.", username=username))
         return redirect(url_for("user", username=username))
     return redirect(url_for("index"))
 
