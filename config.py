@@ -12,3 +12,4 @@ class Config:
     ADMINS = ["fofogdk@microblog.org"]
     POST_PER_PAGE=5
     LANGUAGES = ["en", "fr"]
+    MS_TRANSLATOR_KEY = os.environ.get("MS_TRANSLATOR_KEY")

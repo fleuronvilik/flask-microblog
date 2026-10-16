@@ -2,6 +2,7 @@ from flask import render_template, flash, redirect, url_for, request, g
 from flask_login import current_user, login_user, logout_user, login_required
 from flask_babel import _, get_locale
 from app import app, db
+from app.translate import translate
 from app.models import User, Post
 from app.forms import LoginForm, RegistrationForm, EditProfileForm, EmptyForm, PostForm, ResetPasswordRequestForm, ResetPasswordForm
 from app.email import send_password_reset_email
@@ -184,7 +185,10 @@ def logout():
     return redirect(url_for("login"))
 
 
-@app.get("/hello")
+@app.route("/translate", methods=["POST"])
 @login_required
-def hello():
-    return "hello, flask"
+def translate_text():
+    data = request.get_json()
+    return {
+        "text": translate(data["text"], data["source_language"], data["dest_language"])
+    }
