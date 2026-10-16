@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-14 03:22+0200\n"
+"POT-Creation-Date: 2026-10-16 16:21+0200\n"
 "PO-Revision-Date: 2026-10-11 22:22+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -34,7 +34,7 @@ msgstr "Mot de passe"
 msgid "Remember Me"
 msgstr "Se souvenir de moi"
 
-#: app/forms.py:15 app/routes.py:172 app/templates/login.html:5
+#: app/forms.py:15 app/routes.py:178 app/templates/login.html:5
 msgid "Sign In"
 msgstr "Se connecter"
 
@@ -50,7 +50,7 @@ msgstr "Répétez le mot de passe"
 msgid "The password fields have different values."
 msgstr "Les mots de passe ne correspondent pas."
 
-#: app/forms.py:29 app/routes.py:152 app/templates/register.html:5
+#: app/forms.py:29 app/routes.py:158 app/templates/register.html:5
 msgid "Register"
 msgstr "S'inscrire"
 
@@ -86,71 +86,79 @@ msgstr "Publier"
 msgid "Request Password Reset"
 msgstr "Demander la réinitialisation du mot de passe."
 
-#: app/routes.py:30
+#: app/routes.py:36
 msgid "Your post is now live."
 msgstr "Votre publication est maintenant en ligne."
 
-#: app/routes.py:33 app/templates/base.html:27
+#: app/routes.py:39 app/templates/base.html:27
 msgid "Home"
 msgstr "Accueil"
 
-#: app/routes.py:44 app/templates/base.html:30
+#: app/routes.py:50 app/templates/base.html:30
 msgid "Explore"
 msgstr "Explorer"
 
-#: app/routes.py:55
+#: app/routes.py:61
 msgid "Your changes have been saved."
 msgstr "Vos modifications ont été enregistrées."
 
-#: app/routes.py:60 app/templates/edit_profile.html:5
+#: app/routes.py:66 app/templates/edit_profile.html:5
 msgid "Edit Profile"
 msgstr "Modifier le profil"
 
-#: app/routes.py:72
+#: app/routes.py:78
 msgid "Check your email for the instructions to reset your password"
 msgstr ""
 "Consultez votre boîte mail pour les instructions permettant de "
 "réinitialiser votre mot de passe."
 
-#: app/routes.py:74 app/routes.py:90
+#: app/routes.py:80 app/routes.py:96
 #: app/templates/reset_password_request.html:5
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
 
-#: app/routes.py:88
+#: app/routes.py:94
 msgid "Your password has been reset."
 msgstr "Votre mot de passe a été réinitialisé."
 
-#: app/routes.py:109 app/routes.py:128
+#: app/routes.py:115 app/routes.py:134
 #, python-format
 msgid "User %(username)s not found."
 msgstr "Utilisateur %(username)s introuvable."
 
-#: app/routes.py:112
+#: app/routes.py:118
 msgid "You cannot follow yourself."
 msgstr "Vous ne pouvez pas vous suivre vous-même."
 
-#: app/routes.py:116
+#: app/routes.py:122
 #, python-format
 msgid "You are now following %(username)s."
 msgstr "Vous suivez maintenant %(username)s."
 
-#: app/routes.py:131
+#: app/routes.py:137
 msgid "You cannot unfollow yourself."
 msgstr "Vous ne pouvez pas cesser de vous suivre vous-même."
 
-#: app/routes.py:135
+#: app/routes.py:141
 #, python-format
 msgid "You are no longer following %(username)s."
 msgstr "Vous ne suivez plus %(username)s."
 
-#: app/routes.py:150
+#: app/routes.py:156
 msgid "Congratulations, you are now a registered user!"
 msgstr "Félicitations, vous êtes maintenant inscrit !"
 
-#: app/routes.py:165
+#: app/routes.py:171
 msgid "Invalid username or password"
 msgstr "Nom d'utilisateur ou mot de passe incorrect"
+
+#: app/translate.py:8
+msgid "Error: the translation service is not configured."
+msgstr ""
+
+#: app/translate.py:18
+msgid "Error: the translation service failed."
+msgstr ""
 
 #: app/templates/404.html:4
 msgid "Not Found"
@@ -168,10 +176,14 @@ msgstr "Une erreur inattendue s'est produite"
 msgid "The administrator has been notified. Sorry for the inconvenience!"
 msgstr "L'administrateur a été informé. Désolé pour le désagrément !"
 
-#: app/templates/_post.html:15
+#: app/templates/_post.html:14
 #, python-format
 msgid "%(username)s said %(when)s"
 msgstr "%(username)s a écrit %(when)s"
+
+#: app/templates/_post.html:26
+msgid "Translate"
+msgstr "Traduire"
 
 #: app/templates/base.html:9
 msgid "Welcome to Microblog"
