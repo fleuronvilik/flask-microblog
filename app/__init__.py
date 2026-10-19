@@ -54,4 +54,7 @@ login.login_message = _l("Please log in to access this page.")
 moment = Moment(app)
 babel = Babel(app, locale_selector=get_locale)
 
-from app import routes, models, errors, cli
+from app.errors import bp as errors_bp
+app.register_blueprint(errors_bp)
+
+from app import routes, models, cli
