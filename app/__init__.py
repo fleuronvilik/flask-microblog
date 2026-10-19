@@ -49,7 +49,7 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 mail = Mail(app)
 login = LoginManager(app)
-login.login_view = "login"
+login.login_view = "auth.login"
 login.login_message = _l("Please log in to access this page.")
 moment = Moment(app)
 babel = Babel(app, locale_selector=get_locale)
@@ -57,4 +57,10 @@ babel = Babel(app, locale_selector=get_locale)
 from app.errors import bp as errors_bp
 app.register_blueprint(errors_bp)
 
-from app import routes, models, cli
+from app.auth import bp as auth_bp
+app.register_blueprint(auth_bp, url_prefix="/auth")
+
+from app.main import bp as main_bp
+app.register_blueprint(main_bp)
+
+from app import cli
