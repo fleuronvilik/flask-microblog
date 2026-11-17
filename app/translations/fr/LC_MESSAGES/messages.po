@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-20 12:26+0200\n"
+"POT-Creation-Date: 2026-11-17 18:40+0100\n"
 "PO-Revision-Date: 2026-10-11 22:22+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,19 +18,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/__init__.py:19
+#: app/__init__.py:20
 msgid "Please log in to access this page."
 msgstr "Veuillez vous connecter pour accéder à cette page."
 
-#: app/main/translate.py:8 app/translate.py:8
+#: app/translate.py:8
 msgid "Error: the translation service is not configured."
 msgstr ""
 
-#: app/main/translate.py:18 app/translate.py:18
+#: app/translate.py:18
 msgid "Error: the translation service failed."
 msgstr ""
 
-#: app/auth/forms.py:12 app/auth/forms.py:20 app/main/forms.py:12
+#: app/auth/forms.py:12 app/auth/forms.py:20 app/main/forms.py:14
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
@@ -63,7 +63,7 @@ msgstr "Les mots de passe ne correspondent pas."
 msgid "Register"
 msgstr "S'inscrire"
 
-#: app/auth/forms.py:34 app/main/forms.py:27
+#: app/auth/forms.py:34 app/main/forms.py:29
 msgid "Please use a different username."
 msgstr "Veuillez choisir un autre nom d'utilisateur."
 
@@ -75,14 +75,14 @@ msgstr "Veuillez utiliser une autre adresse e-mail."
 msgid "Request Password Reset"
 msgstr "Demander la réinitialisation du mot de passe."
 
-#: app/auth/forms.py:48 app/main/forms.py:14
+#: app/auth/forms.py:48 app/main/forms.py:16
 msgid "Save"
 msgstr "Enregistrer"
 
 #: app/auth/routes.py:23
 msgid "Check your email for the instructions to reset your password"
 msgstr ""
-"Consultez votre boîte mail pour les instructions permettant de "
+"Consultez votre boîte e-mail pour savoir comment "
 "réinitialiser votre mot de passe."
 
 #: app/auth/routes.py:25 app/auth/routes.py:41
@@ -102,61 +102,65 @@ msgstr "Félicitations, vous êtes maintenant inscrit !"
 msgid "Invalid username or password"
 msgstr "Nom d'utilisateur ou mot de passe incorrect"
 
-#: app/main/forms.py:13
+#: app/main/forms.py:15
 msgid "About Me"
 msgstr "À propos de moi"
 
-#: app/main/forms.py:31
+#: app/main/forms.py:33
 msgid "Submit"
 msgstr "Envoyer"
 
-#: app/main/forms.py:35
+#: app/main/forms.py:37
 msgid "Say something"
 msgstr "Dites quelque chose"
 
-#: app/main/forms.py:36
+#: app/main/forms.py:38
 msgid "Publish"
 msgstr "Publier"
 
-#: app/main/routes.py:35
+#: app/main/forms.py:42 app/main/routes.py:133
+msgid "Search"
+msgstr "Rechercher"
+
+#: app/main/routes.py:36
 msgid "Your post is now live."
 msgstr "Votre publication est maintenant en ligne."
 
-#: app/main/routes.py:38 app/templates/base.html:27
+#: app/main/routes.py:39 app/templates/base.html:27
 msgid "Home"
 msgstr "Accueil"
 
-#: app/main/routes.py:49 app/templates/base.html:30
+#: app/main/routes.py:50 app/templates/base.html:30
 msgid "Explore"
 msgstr "Explorer"
 
-#: app/main/routes.py:60
+#: app/main/routes.py:61
 msgid "Your changes have been saved."
 msgstr "Vos modifications ont été enregistrées."
 
-#: app/main/routes.py:65 app/templates/edit_profile.html:5
+#: app/main/routes.py:66 app/templates/edit_profile.html:5
 msgid "Edit Profile"
 msgstr "Modifier le profil"
 
-#: app/main/routes.py:84 app/main/routes.py:103
+#: app/main/routes.py:85 app/main/routes.py:104
 #, python-format
 msgid "User %(username)s not found."
 msgstr "Utilisateur %(username)s introuvable."
 
-#: app/main/routes.py:87
+#: app/main/routes.py:88
 msgid "You cannot follow yourself."
 msgstr "Vous ne pouvez pas vous suivre vous-même."
 
-#: app/main/routes.py:91
+#: app/main/routes.py:92
 #, python-format
 msgid "You are now following %(username)s."
 msgstr "Vous suivez maintenant %(username)s."
 
-#: app/main/routes.py:106
+#: app/main/routes.py:107
 msgid "You cannot unfollow yourself."
 msgstr "Vous ne pouvez pas cesser de vous suivre vous-même."
 
-#: app/main/routes.py:110
+#: app/main/routes.py:111
 #, python-format
 msgid "You are no longer following %(username)s."
 msgstr "Vous ne suivez plus %(username)s."
@@ -166,7 +170,7 @@ msgstr "Vous ne suivez plus %(username)s."
 msgid "%(username)s said %(when)s"
 msgstr "%(username)s a écrit %(when)s"
 
-#: app/templates/_post.html:26
+#: app/templates/_post.html:25
 msgid "Translate"
 msgstr "Traduire"
 
@@ -174,15 +178,15 @@ msgstr "Traduire"
 msgid "Welcome to Microblog"
 msgstr "Bienvenue sur Microblog"
 
-#: app/templates/base.html:36
+#: app/templates/base.html:43
 msgid "Login"
 msgstr "Connexion"
 
-#: app/templates/base.html:40
+#: app/templates/base.html:47
 msgid "Profile"
 msgstr "Profil"
 
-#: app/templates/base.html:43
+#: app/templates/base.html:50
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -191,13 +195,17 @@ msgstr "Déconnexion"
 msgid "Hi, %(username)s!"
 msgstr "Bonjour, %(username)s !"
 
-#: app/templates/index.html:17
+#: app/templates/index.html:17 app/templates/search.html:12
 msgid "Newer Posts"
 msgstr "Plus récents"
 
-#: app/templates/index.html:22
+#: app/templates/index.html:22 app/templates/search.html:17
 msgid "Older Posts"
 msgstr "Plus anciens"
+
+#: app/templates/search.html:4
+msgid "Search Results"
+msgstr "Résultats de recherche"
 
 #: app/templates/user.html:8
 #, python-format
