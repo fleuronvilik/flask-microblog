@@ -5,7 +5,7 @@ from app import db
 from app.models import User, Post
 from app.translate import translate
 from app.main import bp
-from app.main.forms import EditProfileForm, EmptyForm, PostForm
+from app.main.forms import EditProfileForm, EmptyForm, PostForm, SearchForm
 from datetime import datetime, timezone
 from langdetect import detect, LangDetectException
 
@@ -17,6 +17,7 @@ def before_request():
     if current_user.is_authenticated:
         current_user.last_seen = datetime.now(timezone.utc)
         db.session.commit()
+        g.search_form = SearchForm()
     g.locale = str(get_locale())
 
 
@@ -43,7 +44,7 @@ def index():
 def explore():
     page = request.args.get("page", 1, type=int)
     query = sa.select(Post).order_by(Post.timestamp.desc())
-    posts = db.paginate(query, page=page, per_page=current_app.config["POST_PER_PAGE"], error_out=False)
+    posts = db.paginate(query, page=page, per_page=current_app.config["POSTS_PER_PAGE"], error_out=False)
     next_url = url_for("main.explore", page=posts.next_num) if posts.has_next else None
     prev_url = url_for("main.explore", page=posts.prev_num) if posts.has_prev else None
     return render_template("index.html", title=_("Explore"), posts=posts.items, next_url=next_url, prev_url=prev_url)
@@ -119,3 +120,14 @@ def translate_text():
     return {
         "text": translate(data["text"], data["source_language"], data["dest_language"])
     }
+
+@bp.route("/search")
+@login_required
+def search():
+    if not g.search_form.validate():
+        return redirect(url_for("main.explore"))
+    page = request.args.get("page", 1, type=int)
+    posts, total = Post.search(g.search_form.q.data, page, current_app.config["POSTS_PER_PAGE"])
+    next_url = url_for("main.search", q=g.search_form.q.data, page=page+1) if total > page * current_app.config["POSTS_PER_PAGE"] else None
+    prev_url = url_for("main.search", q=g.search_form.q.data, page=page-1) if page > 1 else None
+    return render_template("search.html", title=_("Search"), posts=posts, next_url=next_url, prev_url=prev_url)

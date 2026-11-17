@@ -13,7 +13,7 @@ class Config:
     MAIL_USERNAME = os.environ.get("MAIL_USERNAME")
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
     ADMINS = ["fofogdk@microblog.org"]
-    POST_PER_PAGE=5
+    POSTS_PER_PAGE=5
     LANGUAGES = ["en", "fr"]
     MS_TRANSLATOR_KEY = os.environ.get("MS_TRANSLATOR_KEY")
     ELASTICSEARCH_URL = os.environ.get("ELASTICSEARCH_URL")
