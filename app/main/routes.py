@@ -2,10 +2,10 @@ from flask import current_app, render_template, flash, redirect, url_for, reques
 from flask_login import current_user, login_required
 from flask_babel import _, get_locale
 from app import db
-from app.models import User, Post
+from app.models import User, Post, Message
 from app.translate import translate
 from app.main import bp
-from app.main.forms import EditProfileForm, EmptyForm, PostForm, SearchForm
+from app.main.forms import EditProfileForm, EmptyForm, PostForm, SearchForm, MessageForm
 from datetime import datetime, timezone
 from langdetect import detect, LangDetectException
 
@@ -129,6 +129,7 @@ def translate_text():
         "text": translate(data["text"], data["source_language"], data["dest_language"])
     }
 
+
 @bp.route("/search")
 @login_required
 def search():
@@ -139,3 +140,29 @@ def search():
     next_url = url_for("main.search", q=g.search_form.q.data, page=page+1) if total > page * current_app.config["POSTS_PER_PAGE"] else None
     prev_url = url_for("main.search", q=g.search_form.q.data, page=page-1) if page > 1 else None
     return render_template("search.html", title=_("Search"), posts=posts, next_url=next_url, prev_url=prev_url)
+
+
+@bp.route("/send_message/<recipient>", methods=["GET", "POST"])
+@login_required
+def send_message(recipient):
+    user = db.first_or_404(sa.select(User).where(User.username == recipient))
+    form = MessageForm()
+    if form.validate_on_submit():
+        msg = Message(recipient=user, author=current_user, body=form.message.data)
+        db.session.add(msg)
+        db.session.commit()
+        flash("Your message has been sent.")
+        return redirect(url_for("main.user", username=recipient))
+    return render_template("send_message.html", title=_("Send Message"), form=form, recipient=recipient)
+
+
+@bp.route('/messages')
+@login_required
+def messages():
+    current_user.last_message_read_time = datetime.now(timezone.utc)
+    db.session.commit()
+    # page = request.args.get('page', 1, type=int)
+    query = current_user.messages_received.select().order_by(Message.timestamp.desc())
+    # messages = db.paginate(query, page=page, per_page=current_app.config["POSTS_PER_PAGE"], error_out=False)
+    # return render_template("messages.html", title=_("Inbox"), messages=messages.items)
+    return render_template("messages.html", title=_("Inbox"), messages=db.session.scalars(query))

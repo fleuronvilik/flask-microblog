@@ -48,3 +48,8 @@ class SearchForm(FlaskForm):
             kwargs['meta'] = {'csrf': False}
         # super(SearchForm, self).__init__(*args, **kwargs)
         super().__init__(*args, **kwargs)
+
+
+class MessageForm(FlaskForm):
+    message = TextAreaField(_l('Message'), validators=[DataRequired(), Length(min=1, max=140)])
+    submit = SubmitField(_l('Submit'))
