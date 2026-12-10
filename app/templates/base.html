@@ -82,6 +82,7 @@
     </script>
     {{ moment.include_moment() }}
     {{ moment.lang(g.locale) }}
+    {% if current_user.is_authenticated %}
     <script>
         async function translate(sourceElem, destElem, sourceLang, destLang) {
             const translationElem = document.getElementById(destElem);
@@ -129,7 +130,28 @@
                 })
             }
         }
+
+        function initialize_notifications() {
+            let since = 0
+            setInterval(async function() {
+                const response = await fetch('{{ url_for('main.notifications') }}?since=' + since)
+                const notifications = await response.json()
+                for (let i = 0; i < notifications.length; i++) {
+                    if (notifications[i].name == 'unread_messages') set_messages_count(notifications[i].data)
+                    since = notifications[i].timestamp;
+                }
+            }, 10000)
+        }
+
+        function set_messages_count(n) {
+            const count = document.getElementById('messages-count')
+            count.innerText = n;
+            count.style.display = n ? 'initial' : 'none';
+        }
+
         document.addEventListener('DOMContentLoaded', initialize_popovers);
+        document.addEventListener('DOMContentLoaded', initialize_notifications);
     </script>
+    {% endif %}
 </body>
 </html>

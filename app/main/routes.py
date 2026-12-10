@@ -2,7 +2,7 @@ from flask import current_app, render_template, flash, redirect, url_for, reques
 from flask_login import current_user, login_required
 from flask_babel import _, get_locale
 from app import db
-from app.models import User, Post, Message
+from app.models import User, Post, Message, Notification
 from app.translate import translate
 from app.main import bp
 from app.main.forms import EditProfileForm, EmptyForm, PostForm, SearchForm, MessageForm
@@ -145,11 +145,12 @@ def search():
 @bp.route("/send_message/<recipient>", methods=["GET", "POST"])
 @login_required
 def send_message(recipient):
-    user = db.first_or_404(sa.select(User).where(User.username == recipient))
+    user: User = db.first_or_404(sa.select(User).where(User.username == recipient))
     form = MessageForm()
     if form.validate_on_submit():
         msg = Message(recipient=user, author=current_user, body=form.message.data)
         db.session.add(msg)
+        user.add_notification("unread_messages", user.unread_messages_count())
         db.session.commit()
         flash("Your message has been sent.")
         return redirect(url_for("main.user", username=recipient))
@@ -160,9 +161,25 @@ def send_message(recipient):
 @login_required
 def messages():
     current_user.last_message_read_time = datetime.now(timezone.utc)
+    current_user.add_notification("unread_messages", 0)
     db.session.commit()
     # page = request.args.get('page', 1, type=int)
     query = current_user.messages_received.select().order_by(Message.timestamp.desc())
     # messages = db.paginate(query, page=page, per_page=current_app.config["POSTS_PER_PAGE"], error_out=False)
     # return render_template("messages.html", title=_("Inbox"), messages=messages.items)
     return render_template("messages.html", title=_("Inbox"), messages=db.session.scalars(query))
+
+
+@bp.route('/notifications')
+@login_required
+def notifications():
+    since = request.args.get('since', 0.0, type=float)
+    query = current_user.notifications.select().where(Notification.timestamp > since).order_by(Notification.timestamp.asc())
+    notifications = db.session.scalars(query)
+    return [
+        {
+            "name": notification.name,
+            "data": notification.get_data(),
+            "timestamp": notification.timestamp
+        } for notification in notifications
+    ]

@@ -1,4 +1,4 @@
-import jwt
+import jwt, json
 import sqlalchemy as sa
 import sqlalchemy.orm as so
 from flask import current_app
@@ -81,6 +81,7 @@ class User(UserMixin, db.Model):
     messages_sent: so.WriteOnlyMapped['Message'] = so.relationship(foreign_keys='Message.sender_id', back_populates='author')
     messages_received: so.WriteOnlyMapped['Message'] = so.relationship(foreign_keys='Message.recipient_id', back_populates='recipient')
     last_message_read_time: so.Mapped[datetime | None]
+    notifications: so.WriteOnlyMapped['Notification'] = so.relationship(back_populates='user')
 
     def __repr__(self):
         return f"<User {self.username}>"
@@ -95,6 +96,12 @@ class User(UserMixin, db.Model):
         last_read_time = self.last_message_read_time or datetime(1900, 1, 1)
         query = sa.select(Message).where(Message.recipient_id == self.id,Message.timestamp > last_read_time)
         return db.session.scalar(sa.select(sa.func.count()).select_from(query.subquery()))
+
+    def add_notification(self, name, data):
+        db.session.execute(self.notifications.delete().where(Notification.name == name))
+        n = Notification(name=name, payload_json=json.dumps(data), user=self)
+        db.session.add(n)
+        return n
 
     def follow(self, user):
         if not self.is_following(user):
@@ -190,3 +197,15 @@ def load_user(id):
 
 db.event.listen(db.session, 'before_commit', SearchableMixin.before_commit)
 db.event.listen(db.session, 'after_commit', SearchableMixin.after_commit)
+
+
+class Notification(db.Model):
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    name: so.Mapped[str] = so.mapped_column(sa.String(128), index=True)
+    user_id: so.Mapped[int] = so.mapped_column(sa.ForeignKey(User.id), index=True)
+    timestamp: so.Mapped[float] = so.mapped_column(index=True, default=time)
+    payload_json: so.Mapped[str] = so.mapped_column(sa.Text)
+    user: so.Mapped[User] = so.relationship(back_populates='notifications')
+
+    def get_data(self):
+        return json.loads(str(self.payload_json))
